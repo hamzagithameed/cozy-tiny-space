@@ -2,7 +2,7 @@
 name: Living Room & Entryway Storage
 slug: living-room-entryway-storage
 tagline: Shoe storage, multifunctional furniture and drop zones for small rentals — even with no entryway at all.
-description: "Rental apartment entryway storage ideas for small spaces: shoe storage without drilling, multifunctional furniture, entryway decor that adds storage, and drop zones for rentals with no entryway."
+description: "Rental entryway storage for small spaces: shoe storage without drilling, multifunctional furniture and drop zones for rentals with no entryway at all."
 quickSolutions:
   - "A slim shoe cabinet by the door ends the shoe pile — measure the hallway first."
   - "A storage ottoman holds blankets and doubles as a seat and a side table."

@@ -2,7 +2,7 @@
 name: Kitchen Storage
 slug: kitchen-storage
 tagline: Pantry, cabinets, countertops and under-sink fixes for rental kitchens — no drilling, no damage.
-description: "Renter-friendly kitchen storage ideas for small apartments: pantry organization with no pantry, no-drill shelves, under-sink storage and countertop fixes that protect your deposit."
+description: "Renter-friendly kitchen storage for small apartments: pantry organization with no pantry, no-drill shelves and under-sink fixes that protect your deposit."
 quickSolutions:
   - "Add a shelf riser inside one cabinet — it doubles the usable shelf in ten minutes."
   - "Hang a tension rod under the sink to hang spray bottles and free the cabinet floor."

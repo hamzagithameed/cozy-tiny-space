@@ -2,7 +2,7 @@
 name: Renter Guides
 slug: renter-guides
 tagline: Damage-free methods, lease rules and deposit protection — the how and the fine print behind every fix on this site.
-description: "Renter guides: no-drill methods compared honestly, adhesive hooks with real weight limits, tension rods, removable shelves, lease rules, adhesive removal and the move-out deposit checklist."
+description: "Renter guides: no-drill methods compared honestly, adhesive hook weight limits, tension rods, lease rules and the move-out deposit checklist."
 quickSolutions:
   - "Adhesive strips hold 1–7 lb per strip on smooth, clean surfaces — never on textured walls."
   - "A tension rod works only when both ends press on solid, flat surfaces."

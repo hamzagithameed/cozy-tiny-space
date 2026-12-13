@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../utils/site';
+---
+
+<BaseLayout
+  title="Editorial Policy"
+  description="How Cozy Tiny Space researches, writes and corrects its renter storage guides: research-based, manufacturer-sourced, no paid placements."
+  canonicalPath="/editorial-policy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Editorial Policy', url: '/editorial-policy/' },
+  ]}
+>
+  <div class="mx-auto max-w-3xl px-4 pb-4 pt-10">
+    <p class="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-accent">Our standard</p>
+    <h1 class="mt-2 font-display text-[clamp(2rem,5vw,3rem)] font-semibold tracking-tight text-ink">
+      Editorial policy
+    </h1>
+    <p class="mt-3 text-[1.05rem] leading-relaxed text-muted">
+      {SITE.name} helps renters create more storage and organize small
+      apartments — without permanent changes. This page states how our guides
+      are researched, what we will and will not claim, and how we fix mistakes.
+    </p>
+
+    <div class="mt-8 space-y-8 leading-relaxed text-ink-soft">
+      <section>
+        <h2 class="font-display text-[1.4rem] font-semibold text-ink">What we publish</h2>
+        <p class="mt-2">
+          Renter-friendly storage and organization for small apartments, across
+          five areas: kitchen storage, bedroom &amp; closet storage, bathroom
+          storage, living room &amp; entryway storage, and renter guides. Every
+          guide states how much space a solution needs, how it installs, its
+          approximate dimensions, its rental-friendly limits, and its pros and
+          cons. We do not cover renovations, permanent installations, or
+          anything that needs a landlord&apos;s permission to build, and we do
+          not publish pure decor trends: if an idea does not add storage or
+          organization, it does not belong here.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-[1.4rem] font-semibold text-ink">How guides are researched</h2>
+        <p class="mt-2">
+          Our guides are research-based. Numbers come from manufacturer
+          specifications and instructions — weight limits are the maker&apos;s
+          published rating, stated per strip or per hook, and removal steps
+          follow the maker&apos;s own instructions — not from hands-on product
+          testing, and we say so plainly. Measurements are given in inches
+          first, with centimetres alongside, and budgets are approximate
+          ranges, not promises. The full method is on our
+          <a href="/how-we-test/">How we research and verify</a> page.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-[1.4rem] font-semibold text-ink">What we do not claim</h2>
+        <p class="mt-2">
+          We do not claim to have tested, installed or lived with a product
+          unless the guide says so. Real setups shown on this site come only
+          from real reader submissions. We do not copy numbers from other
+          blogs, and we do not present an illustration as a real install, a
+          reader&apos;s home or a test result — the images on this site are
+          AI-generated illustrations of the methods, labelled as such.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-[1.4rem] font-semibold text-ink">Independence</h2>
+        <p class="mt-2">
+          Where a product is named, it is a suggestion — not a paid placement.
+          We do not accept payment to recommend a product, and no guide is
+          written to favour an advertiser. See our
+          <a href="/affiliate-disclosure/">Affiliate Disclosure</a> for how
+          affiliate links work on this site.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-[1.4rem] font-semibold text-ink">Originality</h2>
+        <p class="mt-2">
+          Every guide is written for its own storage problem, in its own
+          words. We do not reuse another site&apos;s text, and we do not use
+          another creator&apos;s photographs or videos: credit alone is not
+          permission. See our
+          <a href="/copyright/">Copyright &amp; Takedown</a> page for the full
+          image policy.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-[1.4rem] font-semibold text-ink">Corrections</h2>
+        <p class="mt-2">
+          Found a number that disagrees with a manufacturer&apos;s current
+          spec, or a method that failed exactly as installed? Email
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a> — corrections are
+          checked against the source and the guide is updated with a new
+          &quot;last updated&quot; date.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-[1.4rem] font-semibold text-ink">Who writes it</h2>
+        <p class="mt-2">
+          The site is written by
+          <a href="/authors/hamza-hameed/">Hamza Hameed</a>, a frontend
+          developer from Karachi, Pakistan. It is built for readers in the
+          United States first, with the United Kingdom, Canada and Australia
+          as secondary audiences. Questions, corrections or a storage problem
+          we have not covered yet? <a href="/contact/">Get in touch</a> —
+          every message is read.
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

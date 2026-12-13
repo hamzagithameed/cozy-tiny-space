@@ -14,6 +14,7 @@ export interface Product {
   price: number; // USD, 0 = free
   priceLabel: string;
   tagline: string;
+  metaDescription?: string;
   pages: string;
   format: string;
   cover: string;
@@ -85,6 +86,8 @@ export const PRODUCTS: Product[] = [
     priceLabel: '$9',
     tagline:
       'Plan your small room\u2019s furniture layout on paper, at true scale, before you move a single piece.',
+    metaDescription:
+      'Plan your small room\u2019s furniture layout on paper at true scale before you move a single piece \u2014 printable grids, cut-outs and clearance guides.',
     pages: '14 pages',
     format: 'Printable PDF \u00b7 US Letter (8.5 \u00d7 11 in) \u00b7 print at 100%',
     cover: '/images/shop/cover-2-layout-01.webp',
@@ -184,6 +187,8 @@ export const PRODUCTS: Product[] = [
     price: 0,
     priceLabel: 'Free',
     tagline: 'Measure once. Buy right. Nothing goes back.',
+    metaDescription:
+      'Free 2-page room measuring cheat sheet for renters: measure any room once, note door swings and outlets, and buy furniture that fits first time.',
     pages: '2 pages',
     format: 'Printable PDF \u00b7 US Letter (8.5 \u00d7 11 in)',
     cover: '/images/shop/cover-4-measuring-1.webp',

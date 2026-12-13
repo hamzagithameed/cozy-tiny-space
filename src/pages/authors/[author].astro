@@ -17,7 +17,7 @@ const articles = (await getPublishedArticles()).filter((a) => a.data.author === 
 
 <BaseLayout
   title={`${author.data.name} — ${author.data.role.split(' (')[0]}`}
-  description={author.data.bio}
+  description={author.data.bio.length > 160 ? author.data.bio.slice(0, 157).replace(/\s+\S*$/, '') + '…' : author.data.bio}
   canonicalPath={`/authors/${authorSlug}/`}
   image={author.data.avatar}
   breadcrumbs={[

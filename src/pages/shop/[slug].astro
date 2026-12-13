@@ -19,7 +19,7 @@ const ctaLabel = p.price === 0 ? 'Download it free on Gumroad' : `Get it on Gumr
 <BaseLayout
   title={p.name}
   bareTitle
-  description={p.tagline}
+  description={p.metaDescription ?? p.tagline}
   canonicalPath={`/shop/${p.slug}/`}
   image={p.cover}
   faq={p.faqs}

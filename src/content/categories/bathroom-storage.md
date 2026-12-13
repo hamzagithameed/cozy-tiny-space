@@ -2,7 +2,7 @@
 name: Bathroom Storage
 slug: bathroom-storage
 tagline: No-drill shelves, over-toilet storage and under-sink organization for tiny rental bathrooms.
-description: "Renter-friendly bathroom storage ideas for tiny bathrooms: no-drill shelves, over-toilet storage without drilling, under-sink organization, shower storage that stays put, and budget fixes."
+description: "Renter-friendly bathroom storage for tiny bathrooms: no-drill shelves, over-toilet storage, under-sink organization and shower storage that stays put."
 quickSolutions:
   - "An over-toilet shelf uses the wall space your toilet already wastes."
   - "Suction shelves work on smooth tile and glass — never on textured or matte tile."

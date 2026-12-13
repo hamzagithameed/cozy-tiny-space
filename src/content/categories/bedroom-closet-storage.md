@@ -2,7 +2,7 @@
 name: Bedroom & Closet Storage
 slug: bedroom-closet-storage
 tagline: Wardrobes, under-bed storage and clothing organization for small rental bedrooms — including bedrooms with no closet at all.
-description: "Small bedroom closet storage for renters: under-bed storage, no-closet wardrobe solutions, clothing organization with no dresser, and how to double closet space without installing anything."
+description: "Small bedroom closet storage for renters: under-bed boxes, no-closet wardrobe solutions, and how to double closet space without installing anything."
 quickSolutions:
   - "Add a second tension rod below the existing one — instant double hanging for shirts."
   - "Use flat under-bed boxes for out-of-season clothes; measure the clearance first."
