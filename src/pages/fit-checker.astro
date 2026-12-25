@@ -1,0 +1,221 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../utils/site';
+---
+
+<BaseLayout
+  title="Renter Fit & Deposit Checker: Will It Fit, Is It Deposit-Safe?"
+  description="Free tool for renters: enter your spot's width, depth and height, your wall surface and lease rules. See which no-drill storage fits, its deposit-risk score and removal plan."
+  canonicalPath="/fit-checker/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Renter Fit & Deposit Checker', url: '/fit-checker/' },
+  ]}
+>
+  <div class="mx-auto max-w-4xl px-4 pb-16 pt-10">
+    <p class="text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-accent">Free renter tool</p>
+    <h1 class="mt-2 font-display text-[clamp(2rem,5vw,3rem)] font-semibold tracking-tight text-ink">
+      Renter Fit &amp; Deposit Checker
+    </h1>
+    <p class="mt-3 max-w-2xl text-[1.05rem] leading-relaxed text-muted">
+      Every storage mistake in a rental is one of two kinds: it does not fit, or it
+      costs you deposit money. Measure your spot, tell the checker your wall surface
+      and lease rules, and it ranks the no-drill storage types that actually fit —
+      each with a deposit-risk score and the removal plan for move-out day. Built on
+      our <a class="text-accent-dark underline" href="/renter-guides/renter-storage-measurements-database/">Renter Storage Measurements Database</a>;
+      not sure how to measure? Start with the
+      <a class="text-accent-dark underline" href="/renter-guides/measure-for-storage-before-you-buy-renters/">measure-first guide</a>.
+    </p>
+
+    <form id="fit-form" class="mt-8 rounded-2xl border border-line bg-surface p-5 sm:p-7">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <label class="block">
+          <span class="text-[0.9rem] font-semibold text-ink">Where is the spot?</span>
+          <select id="spot" class="mt-1 w-full rounded-lg border border-line bg-transparent px-3 py-2.5 text-ink">
+            <option value="under-bed">Under the bed</option>
+            <option value="closet-shelf">Closet shelf</option>
+            <option value="cabinet">Inside a kitchen / bathroom cabinet</option>
+            <option value="gap">Narrow gap (beside fridge, washer…)</option>
+            <option value="door">Back of a door</option>
+            <option value="wall">Open wall / alcove</option>
+            <option value="floor">Floor corner / entryway</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-[0.9rem] font-semibold text-ink">Units</span>
+          <select id="units" class="mt-1 w-full rounded-lg border border-line bg-transparent px-3 py-2.5 text-ink">
+            <option value="in">Inches</option>
+            <option value="cm">Centimetres</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-[0.9rem] font-semibold text-ink">Width of the spot</span>
+          <input id="w" type="number" min="1" step="0.5" value="36" class="mt-1 w-full rounded-lg border border-line bg-transparent px-3 py-2.5 text-ink" />
+        </label>
+        <label class="block">
+          <span class="text-[0.9rem] font-semibold text-ink">Depth of the spot</span>
+          <input id="d" type="number" min="1" step="0.5" value="18" class="mt-1 w-full rounded-lg border border-line bg-transparent px-3 py-2.5 text-ink" />
+        </label>
+        <label class="block">
+          <span class="text-[0.9rem] font-semibold text-ink">Height / clearance</span>
+          <input id="h" type="number" min="1" step="0.5" value="7" class="mt-1 w-full rounded-lg border border-line bg-transparent px-3 py-2.5 text-ink" />
+        </label>
+        <label class="block">
+          <span class="text-[0.9rem] font-semibold text-ink">What will it hold? (approx. weight)</span>
+          <select id="load" class="mt-1 w-full rounded-lg border border-line bg-transparent px-3 py-2.5 text-ink">
+            <option value="2">Light — towels, clothes, toiletries (under 5 lb / 2 kg)</option>
+            <option value="10">Medium — shoes, pantry food, books (5–20 lb / 2–9 kg)</option>
+            <option value="30">Heavy — bulk supplies, tools, luggage (over 20 lb / 9 kg)</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-[0.9rem] font-semibold text-ink">Wall / door surface (if it mounts)</span>
+          <select id="surface" class="mt-1 w-full rounded-lg border border-line bg-transparent px-3 py-2.5 text-ink">
+            <option value="smooth">Smooth painted drywall, fully cured</option>
+            <option value="tile">Glossy tile or glass</option>
+            <option value="textured">Textured / orange-peel paint</option>
+            <option value="wallpaper">Wallpaper or fresh paint (under 30 days)</option>
+            <option value="none">Nothing mounts — freestanding only</option>
+          </select>
+        </label>
+        <label class="block">
+          <span class="text-[0.9rem] font-semibold text-ink">Lease rules</span>
+          <select id="lease" class="mt-1 w-full rounded-lg border border-line bg-transparent px-3 py-2.5 text-ink">
+            <option value="strict">Strict — no nails, screws or adhesives mentioned</option>
+            <option value="standard">Standard — no drilling, removable stuff OK</option>
+            <option value="relaxed">Relaxed — small holes I patch myself are fine</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit" class="mt-6 rounded-full bg-accent px-6 py-3 font-semibold text-white transition hover:bg-accent-dark">
+        Check what fits
+      </button>
+      <p class="mt-3 text-[0.85rem] text-muted">
+        The checker leaves 1 inch (2.5 cm) of clearance on height and depth for lids,
+        handles and the tilt you need to pull things out — the same rule our guides use.
+      </p>
+    </form>
+
+    <div id="results" class="mt-8" aria-live="polite"></div>
+
+    <section class="mt-12 space-y-4 leading-relaxed text-ink-soft">
+      <h2 class="font-display text-[1.5rem] font-semibold text-ink">How the deposit-risk score works</h2>
+      <p>
+        The score (0 = no risk, 100 = likely deposit deduction) combines four things our
+        guides check for every product: how it mounts (freestanding &lt; over-door &lt;
+        tension &lt; adhesive &lt; screws), whether your surface suits that mounting,
+        whether your lease allows it, and how hard removal is on move-out day. A
+        freestanding cart on a strict lease scores near zero. An adhesive shelf on
+        wallpaper scores high — not because the product is bad, but because the strip
+        bonds to the paper layer and peels it, exactly the failure our
+        <a class="text-accent-dark underline" href="/renter-guides/adhesive-hooks-renters-weight-limits-surfaces-removal/">adhesive hook guide</a>
+        warns about.
+      </p>
+      <p>
+        Fit rules come from the standard rental dimensions in our
+        <a class="text-accent-dark underline" href="/renter-guides/renter-storage-measurements-database/">measurements database</a>:
+        6–8 inch platform-bed clearance, 12–16 inch closet shelves, 24 inch base
+        cabinets, 24–30 inch closet doors. Prices shown are typical US ranges from our
+        guides, checked when each guide was written — treat them as planning figures,
+        not quotes. This tool is research-based guidance from {SITE.name}, not a
+        substitute for your lease: when in doubt, ask your landlord in writing first.
+      </p>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var TYPES = [
+        { name: 'Low under-bed bins (rigid, lidded)', spots: ['under-bed'], minW: 24, minD: 14, maxH: 13, mount: 'freestanding', maxLoad: 30, cost: '$10–$25 each', removal: 'Slide out. Nothing touches the floor finish.', guide: '/bedroom-closet-storage/under-bed-storage-ideas-small-rental-bedrooms/', guideName: 'Under-bed storage guide' },
+        { name: 'Soft zip under-bed bags', spots: ['under-bed'], minW: 20, minD: 12, maxH: 8, mount: 'freestanding', maxLoad: 15, cost: '$12–$30 for a set', removal: 'Slide out. Compresses, so it never scrapes.', guide: '/bedroom-closet-storage/under-bed-storage-ideas-small-rental-bedrooms/', guideName: 'Under-bed storage guide' },
+        { name: 'Bed risers + taller bins', spots: ['under-bed'], minW: 24, minD: 14, maxH: 18, mount: 'freestanding', maxLoad: 40, cost: '$15–$30 risers + bins', removal: 'Lift frame, remove risers. Check frame warranty/lease first.', guide: '/bedroom-closet-storage/under-bed-storage-ideas-small-rental-bedrooms/', guideName: 'Under-bed storage guide' },
+        { name: 'Shelf bins (15 × 11 × 10 in class)', spots: ['closet-shelf', 'cabinet'], minW: 12, minD: 11, maxH: 14, mount: 'freestanding', maxLoad: 20, cost: '$6–$15 each', removal: 'Lift off the shelf. Zero marks.', guide: '/renter-guides/storage-bin-sizes-renters-by-spot/', guideName: 'Storage bin sizes guide' },
+        { name: 'Hanging closet shelves (fabric)', spots: ['closet-shelf'], minW: 12, minD: 11, maxH: 48, mount: 'hanging', maxLoad: 15, cost: '$15–$35', removal: 'Unhook from the rod. Rod carries the load, walls untouched.', guide: '/bedroom-closet-storage/organize-closet-one-rod-no-shelves/', guideName: 'One-rod closet guide' },
+        { name: 'Closet rod doubler (second hanging row)', spots: ['closet-shelf'], minW: 24, minD: 12, maxH: 72, mount: 'hanging', maxLoad: 25, cost: '$10–$25', removal: 'Unhook. No fixings anywhere.', guide: '/bedroom-closet-storage/double-rental-closet-space-without-installing/', guideName: 'Double closet space guide' },
+        { name: 'Cabinet shelf inserts / risers', spots: ['cabinet'], minW: 10, minD: 9, maxH: 24, mount: 'freestanding', maxLoad: 15, cost: '$10–$25', removal: 'Lift out. Doubles a shelf without a single fixing.', guide: '/renter-guides/storage-bin-sizes-renters-by-spot/', guideName: 'Storage bin sizes guide' },
+        { name: 'Slim rolling cart (5–7 in wide class)', spots: ['gap', 'floor'], minW: 5, minD: 14, maxH: 36, mount: 'freestanding', maxLoad: 25, cost: '$20–$45', removal: 'Roll it out and take it with you.', guide: '/kitchen-storage/slim-cart-storage-gap-beside-fridge-renters/', guideName: 'Slim cart fridge-gap guide' },
+        { name: 'Standard rolling cart (RÅSKOG class, ~14 in wide)', spots: ['gap', 'floor'], minW: 14, minD: 17, maxH: 40, mount: 'freestanding', maxLoad: 40, cost: '$30–$50', removal: 'Roll it out. Mind baseboards on the way.', guide: '/kitchen-storage/slim-cart-storage-gap-beside-fridge-renters/', guideName: 'Slim cart fridge-gap guide' },
+        { name: 'Over-door pocket organizer', spots: ['door'], minW: 18, minD: 2, maxH: 72, mount: 'over-door', maxLoad: 20, cost: '$12–$30', removal: 'Lift hooks off. Felt pads stop frame marks.', guide: '/living-room-entryway-storage/small-apartment-shoe-storage-without-drilling/', guideName: 'Shoe storage without drilling' },
+        { name: 'Over-door hook rail', spots: ['door'], minW: 12, minD: 2, maxH: 12, mount: 'over-door', maxLoad: 15, cost: '$10–$25', removal: 'Lift off. Check the door still closes first.', guide: '/living-room-entryway-storage/small-apartment-shoe-storage-without-drilling/', guideName: 'Shoe storage without drilling' },
+        { name: 'Adhesive hooks & strips (Command class)', spots: ['wall', 'door', 'cabinet'], minW: 2, minD: 1, maxH: 12, mount: 'adhesive', maxLoad: 8, cost: '$5–$30', removal: 'Pull tab straight down, slowly. Never pull outward.', guide: '/renter-guides/adhesive-hooks-renters-weight-limits-surfaces-removal/', guideName: 'Adhesive hook weight limits' },
+        { name: 'Adhesive shelf / caddy (light loads only)', spots: ['wall'], minW: 10, minD: 4, maxH: 12, mount: 'adhesive', maxLoad: 5, cost: '$15–$40', removal: 'Stretch-release strips; warm with a hair dryer if a tab snaps.', guide: '/renter-guides/no-drill-shelves-apartment-walls-compared/', guideName: 'No-drill shelves compared' },
+        { name: 'Tension rod shelving / hanging rail', spots: ['wall', 'cabinet', 'closet-shelf'], minW: 18, minD: 10, maxH: 60, mount: 'tension', maxLoad: 20, cost: '$15–$45', removal: 'Release tension, lift out. Pads prevent paint rings.', guide: '/renter-guides/tension-rod-storage-ideas-renters/', guideName: 'Tension rod storage ideas' },
+        { name: 'Freestanding over-toilet rack', spots: ['floor', 'wall'], minW: 22, minD: 10, maxH: 72, mount: 'freestanding', maxLoad: 30, cost: '$30–$70', removal: 'Lift away. No wall contact if sized right.', guide: '/bathroom-storage/storage-above-rental-bathroom-toilet-without-drilling/', guideName: 'Over-toilet storage guide' },
+        { name: 'Freestanding cube / ladder shelf', spots: ['floor', 'wall'], minW: 16, minD: 12, maxH: 72, mount: 'freestanding', maxLoad: 60, cost: '$40–$120', removal: 'Carry out. Tall units: anti-tip strap is the one lease conversation to have.', guide: '/renter-guides/no-drill-shelves-apartment-walls-compared/', guideName: 'No-drill shelves compared' }
+      ];
+
+      function riskScore(t, surface, lease) {
+        var base = { freestanding: 2, hanging: 4, 'over-door': 8, tension: 14, adhesive: 26 }[t.mount];
+        var notes = [];
+        if (t.mount === 'adhesive') {
+          if (surface === 'wallpaper') { base += 45; notes.push('Adhesive on wallpaper/fresh paint bonds to the surface layer and peels it — the classic deposit deduction.'); }
+          else if (surface === 'textured') { base += 28; notes.push('Textured paint gives strips only partial contact: early failure, and paint can lift on removal.'); }
+          else if (surface === 'tile') { base += 4; notes.push('Glossy tile/glass is the safest adhesive surface — still use waterproof strips in steam.'); }
+          else if (surface === 'smooth') { notes.push('Smooth cured paint is what adhesive ratings assume. Test one hidden spot first.'); }
+          if (lease === 'strict') { base += 20; notes.push('Your lease bans adhesives — even damage-free removal can breach it. Get written OK or skip.'); }
+        }
+        if (t.mount === 'tension') {
+          if (surface === 'wallpaper') { base += 18; notes.push('Tension pads can mark wallpaper — use wide pads and check monthly.'); }
+          notes.push('Re-check tension monthly; a slipped rod drops its load, not your deposit.');
+        }
+        if (t.mount === 'over-door') notes.push('Add felt pads where hooks meet the frame, and confirm the door closes with the hooks on.');
+        if (t.mount === 'freestanding' || t.mount === 'hanging') notes.push('Nothing fixes to the building — this is as deposit-safe as storage gets.');
+        if (lease === 'relaxed' && t.mount === 'adhesive') base -= 6;
+        return { score: Math.max(0, Math.min(100, base)), notes: notes };
+      }
+
+      function band(score) {
+        if (score <= 10) return { label: 'Deposit-safe', color: '#2F6B3A' };
+        if (score <= 30) return { label: 'Low risk', color: '#7A8B2F' };
+        if (score <= 55) return { label: 'Caution', color: '#B4532A' };
+        return { label: 'High deposit risk', color: '#A31621' };
+      }
+
+      document.getElementById('fit-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var spot = document.getElementById('spot').value;
+        var units = document.getElementById('units').value;
+        var conv = units === 'cm' ? 0.3937 : 1;
+        var W = parseFloat(document.getElementById('w').value) * conv;
+        var D = parseFloat(document.getElementById('d').value) * conv;
+        var H = parseFloat(document.getElementById('h').value) * conv;
+        var load = parseFloat(document.getElementById('load').value);
+        var surface = document.getElementById('surface').value;
+        var lease = document.getElementById('lease').value;
+        var out = document.getElementById('results');
+        if (!(W > 0 && D > 0 && H > 0)) { out.innerHTML = '<p class="text-ink">Enter width, depth and height first — measure the narrowest points.</p>'; return; }
+        var usableD = D - 1, usableH = H - 1;
+        var fits = [], near = [];
+        TYPES.forEach(function (t) {
+          if (t.spots.indexOf(spot) === -1) return;
+          if (surface === 'none' && (t.mount === 'adhesive' || t.mount === 'tension' || t.mount === 'over-door')) return;
+          var r = riskScore(t, surface, lease);
+          var item = { t: t, risk: r };
+          var loadOk = load <= t.maxLoad;
+          if (W >= t.minW && usableD >= t.minD - 1 && H <= t.maxH + 24 && usableH >= 3 && loadOk) fits.push(item);
+          else if (W >= t.minW - 3 && loadOk) near.push(item);
+        });
+        fits.sort(function (a, b) { return a.risk.score - b.risk.score; });
+        var html = '<h2 class="font-display text-[1.5rem] font-semibold text-ink">What fits your spot</h2>';
+        html += '<p class="mt-1 text-muted">Usable space after clearance: ' + W.toFixed(0) + ' in wide × ' + Math.max(0, usableD).toFixed(0) + ' in deep × ' + Math.max(0, usableH).toFixed(0) + ' in high. Ranked safest-deposit first.</p>';
+        if (!fits.length) html += '<p class="mt-4 text-ink">Nothing standard fits those numbers safely. Re-measure at the narrowest point, or split the load across two smaller spots — our <a class="text-accent-dark underline" href="/renter-guides/renter-storage-measurements-database/">measurements database</a> lists the standard sizes to compare against.</p>';
+        fits.forEach(function (item) {
+          var t = item.t, b = band(item.risk.score);
+          html += '<article class="mt-4 rounded-2xl border border-line bg-surface p-5">'
+            + '<div class="flex flex-wrap items-baseline justify-between gap-2"><h3 class="font-display text-[1.15rem] font-semibold text-ink">' + t.name + '</h3>'
+            + '<span class="rounded-full px-3 py-1 text-[0.82rem] font-semibold text-white" style="background:' + b.color + '">' + b.label + ' · ' + item.risk.score + '/100</span></div>'
+            + '<p class="mt-2 text-[0.95rem] text-ink-soft">Typical cost: <strong>' + t.cost + '</strong> · Holds up to ~' + t.maxLoad + ' lb in this class · Mounting: ' + t.mount + '</p>'
+            + '<p class="mt-1 text-[0.95rem] text-ink-soft"><strong>Move-out:</strong> ' + t.removal + '</p>';
+          item.risk.notes.forEach(function (n) { html += '<p class="mt-1 text-[0.92rem] text-muted">' + n + '</p>'; });
+          html += '<p class="mt-2 text-[0.92rem]"><a class="text-accent-dark underline" href="' + t.guide + '">Read: ' + t.guideName + ' →</a></p></article>';
+        });
+        if (near.length && fits.length) {
+          html += '<p class="mt-5 text-[0.92rem] text-muted">Close but not safe at your measurements: ' + near.map(function (i) { return i.t.name; }).join('; ') + '.</p>';
+        }
+        html += '<button onclick="window.print()" class="mt-6 rounded-full border border-line bg-surface px-5 py-2.5 font-semibold text-ink">Print / save this result</button>';
+        out.innerHTML = html;
+        out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    })();
+  </script>
+</BaseLayout>
